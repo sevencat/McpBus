@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>McpBus.Proxy</AssemblyName>
+    <RootNamespace>McpBus.Proxy</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\McpBus.Issues\McpBus.Issues.csproj" />
+  </ItemGroup>
+
+</Project>

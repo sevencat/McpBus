@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcpbus.local/schemas/qa-report.schema.json",
+  "title": "McpBus QA Report",
+  "description": "delegate_testing 结构化验收报告；门禁只信数据库 verdict，不信模型转述。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "verdict", "summary", "addedTests", "commands", "violationDetected"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["passed", "failed", "error"],
+      "description": "QA 结论；仅 passed 允许生成 passed verdict。"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "ERROR"],
+      "description": "与 status 对应的大写结论。"
+    },
+    "summary": {
+      "type": "string",
+      "description": "简明扼要的验收结论。"
+    },
+    "addedTests": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "新增或修改的测试用例文件/名称。"
+    },
+    "commands": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "实际执行的构建/测试命令。"
+    },
+    "failureDetails": {
+      "type": "string",
+      "description": "失败时的关键报错堆栈；passed 时可省略。"
+    },
+    "violationDetected": {
+      "type": "boolean",
+      "description": "是否发生越界写入；true 时不产生 verdict。"
+    }
+  }
+}

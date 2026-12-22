@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/McpBus.Shared/McpBus.Shared.csproj" />
+    <Project Path="src/McpBus.Issues/McpBus.Issues.csproj" />
+    <Project Path="src/McpBus.Executors/McpBus.Executors.csproj" />
+    <Project Path="src/McpBus.Router/McpBus.Router.csproj" />
+    <Project Path="src/McpBus.Server/McpBus.Server.csproj" />
+    <Project Path="src/McpBus.Proxy/McpBus.Proxy.csproj" />
+  </Folder>
+  <Folder Name="/desktop/">
+    <Project Path="desktop/McpBus.Desktop/McpBus.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/McpBus.Tests/McpBus.Tests.csproj" />
+  </Folder>
+</Solution>

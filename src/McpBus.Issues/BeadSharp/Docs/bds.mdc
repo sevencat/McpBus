@@ -1,0 +1,37 @@
+---
+description: BeadSharp (bds) 任务追踪与依赖管理规范
+alwaysApply: true
+enabled: true
+updatedAt: 2026-12-21T07:59:34.850+08:00
+provider: 
+---
+
+<!-- bds-agent-instructions-v1 -->
+
+# 任务追踪与依赖管理规范 (BeadSharp / bds)
+
+本项目使用本地 SQLite 版的 `bds`（BeadSharp）管理开发任务与依赖关系，状态目录是 `.bdsharp/`（`bdsharp.db` + `issues.jsonl`） [0.1.2]。
+- **严禁**手工编辑 `.bdsharp/` 里的任何文件，也不要操作旧的 `.beads/` 目录 [0.1.2]。
+- **单一事实来源**：所有待办与拆解均记录在 `bds` 中，禁止在工作区新建 `TODO.md` 或 Markdown 进度清单。
+- **单任务边界**：每次只认领并完成**一个**原子任务；执行中顺带发现的 Bug 或重构项，立即 `bds create` 建单记录，不要在当前任务中顺手扩大修改范围。
+
+## 标准执行流程
+
+1. **查阅与认领**：接手需求前先运行 `bds ready` 查看可执行任务（或 `bds list --status=in_progress` 检查未完成断点）；确定目标后执行 `bds update <ID> --status in_progress` 并 `bds show <ID>` 读清需求再动手 [0.1.2]。
+2. **拆分与建单**：单次需求涉及超过 32 个独立文件修改或跨模块改动时，先拆分为多个原子子任务（`bds create "任务标题" --type task --priority 1`），并用 `bds dep add <被阻塞ID> <前置ID>` 排好执行顺序 [0.1.2]。
+3. **验证与关闭**：编码完成后必须执行编译与测试验证；通过后立即运行 `bds close <ID> --reason "完成内容与验证结果"` 关闭任务 [0.1.2]。
+4. **同步与暂存（严禁自动提交）**：关闭任务后运行 `bds sync --flush-only` 刷新 `.bdsharp/issues.jsonl`，并将本次改动文件与 `issues.jsonl` 一并 `git add` 暂存，随即汇报总结并**停下等待用户确认**（**禁止执行 `git commit` 或 `git push`**） [0.1.2]。
+
+## 快捷指令（“继续” / “go”）
+
+当用户仅回复“继续”、“go”、“continue”或“next”时，无需二次确认，自动按以下闭环执行单个任务：
+1. 运行 `bds list --status=in_progress`，有进行中任务则 `bds show <ID>` 接着完成；否则运行 `bds ready` 领取优先级最高的一条（若队列为空，运行 `bds blocked` 汇报阻塞原因后停止） [0.1.2]。
+2. 执行 `bds update <ID> --status in_progress` -> 评估体量（过大先拆分） -> 编码与编译测试验证 -> `bds close <ID> --reason "..."` -> `bds sync --flush-only` -> `git add` 暂存并汇报，停下等待指令 [0.1.2]。
+
+## 常用命令与约定
+
+- **优先级与类型**：`0`=最高（P0）… `4`=backlog；常用类型 `task` / `bug` / `feature` / `epic` / `chore` [0.1.2]。
+- **依赖排查**：`bds blocked` 查看被阻塞项，`bds dep cycles` 检查循环依赖，`bds dep tree <ID>` 查看依赖树 [0.1.2]。
+- **上下文与帮助**：需完整工作流指南时运行 `bds prime`；查看具体参数用 `bds <command> --help`（终端调用时优先传全非交互参数，避免卡在确认提示） [0.1.2]。
+
+<!-- end-bds-agent-instructions -->

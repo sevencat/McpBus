@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>McpBus.Executors</AssemblyName>
+    <RootNamespace>McpBus.Executors</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 纯类库：QA/编码代理执行器接口与 ShellRunner 兜底（设计 §7.1）。 -->
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\McpBus.Issues\McpBus.Issues.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>McpBus.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- QA 系统约束、报告 schema 与提示词模板（设计 §7.1/§7.2）：嵌入资源 + 随可执行文件发布到 prompts/ -->
+  <ItemGroup>
+    <EmbeddedResource Include="prompts\qa-system.md" LogicalName="McpBus.Executors.prompts.qa-system.md" />
+    <EmbeddedResource Include="prompts\qa-report.schema.json" LogicalName="McpBus.Executors.prompts.qa-report.schema.json" />
+    <EmbeddedResource Include="prompts\qa-prompt.md" LogicalName="McpBus.Executors.prompts.qa-prompt.md" />
+    <Content Include="prompts\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

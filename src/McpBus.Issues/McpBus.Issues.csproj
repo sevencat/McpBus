@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <AssemblyName>McpBus.Issues</AssemblyName>
+    <RootNamespace>McpBus.Issues</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 纯类库（仅内嵌 BeadSharp.Server 端点代码），不产出可执行入口 -->
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.11" />
+  </ItemGroup>
+
+  <!-- BeadSharp.Core 文档资源随源码并入（保留 LogicalName 与上游一致） -->
+  <ItemGroup>
+    <EmbeddedResource Include="BeadSharp\Docs\agents.md" LogicalName="BeadSharp.Core.Docs.agents.md" />
+    <EmbeddedResource Include="BeadSharp\Docs\bds.mdc" LogicalName="BeadSharp.Core.Docs.bds.mdc" />
+    <!-- BeadSharp.Server 内嵌 Web 控制台，LogicalName 与 WebUi.cs 约定保持一致 -->
+    <EmbeddedResource Include="BeadSharp\Server\WebUI\index.html.gz"
+                      LogicalName="BeadSharp.Server.WebUI.index.html.gz" />
+  </ItemGroup>
+
+  <!-- 内嵌的 BeadSharp.Server 原有 Program.Main 不参与编译（由 McpBus.Server 统一挂载端点） -->
+  <ItemGroup>
+    <Compile Remove="BeadSharp\Server\Program.cs" />
+    <!-- ProjectRegistry / ServerAuthorizer 从原 Program.cs 搬出，单独成文件以便复用（只改 Main 去掉，不改类型实现）。 -->
+  </ItemGroup>
+
+</Project>

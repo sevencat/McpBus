@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    McpBus Desktop：AwAUI（+ Arc 控件集）桌面壳，进程内启动内嵌 Server（设计 §10 / §11）。
+    net10.0，不启用 AOT（设计决定 9）；只支持 win-x64。
+    AwAUI 0.2.26 / AwAUI.Desktop.Windows 0.2.26 / AwAUI.Arc.Markdown 0.1.17 / AwAUI.Headless 0.2.26。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>McpBus.Desktop</AssemblyName>
+    <RootNamespace>McpBus.Desktop</RootNamespace>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS1591;CA1416;CS8618</NoWarn>
+    <EnableDefaultItems>true</EnableDefaultItems>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AwAUI" Version="0.2.26" />
+    <PackageReference Include="AwAUI.Arc.Markdown" Version="0.1.17" />
+    <PackageReference Include="AwAUI.Desktop.Windows" Version="0.2.26" />
+    <PackageReference Include="AwAUI.Headless" Version="0.2.26" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\McpBus.Server\McpBus.Server.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\src\McpBus.Executors\prompts\**\*" Link="prompts\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
